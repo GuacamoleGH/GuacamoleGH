@@ -58,6 +58,7 @@ PROFILE = [
 # automatically when a profile value is longer than this.
 COLS = 72
 ART_FS = 8
+ART_FS_MAX = 14
 
 THEMES = {
     "dark_mode": {
