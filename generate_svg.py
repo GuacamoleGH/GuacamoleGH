@@ -223,7 +223,11 @@ def rendered_text(row: tuple, stats: dict[str, str]) -> str:
 def build_svg(theme: str, art: list[str], stats: dict[str, str]) -> str:
     """Build one themed SVG using the optional ASCII art on the left."""
     palette = THEMES[theme]
-    art_fs = ART_FS
+    font_size = 14
+    line_height = 20
+    profile_height = (len(PROFILE) - 1) * line_height + font_size
+    # La foto se escala para ocupar todo el alto del bloque de texto
+    art_fs = min(max(profile_height / (max(len(art), 1) * 1.2), ART_FS), ART_FS_MAX)
     art_cw = art_fs * 0.6
     art_lh = art_fs * 1.2
     font_size = 14
