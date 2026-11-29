@@ -32,6 +32,7 @@ PROFILE = [
     ("kv", "Repos", "{repos} | Stars: {stars}"),
     ("kv", "Commits", "{commits} | Followers: {followers}"),
 ]
+ART_FS = 8  # tamano de letra del arte (menor = mas detalle en el mismo ancho)
 COLS = 60  # ancho de la columna de texto (caracteres)
 # --------------------------------------------------------------
 
@@ -77,7 +78,7 @@ def fetch_stats():
 
 def build_svg(theme, art, stats):
     t = THEMES[theme]
-    art_fs, art_cw, art_lh = 10, 6.0, 12
+    art_fs, art_cw, art_lh = ART_FS, ART_FS * 0.6, ART_FS * 1.2
     fs, cw, lh = 14, 8.4, 20
     pad, gap = 20, 30
     art_w = max((len(l) for l in art), default=0) * art_cw
@@ -112,9 +113,10 @@ def build_svg(theme, art, stats):
 
 
 if __name__ == "__main__":
-    art_file = ROOT / "ascii.txt"
-    art = art_file.read_text(encoding="utf-8").rstrip("\n").split("\n") if art_file.exists() else []
     stats = fetch_stats()
     for theme in THEMES:
+        short = theme.split("_")[0]  # dark / light
+        art_file = next((f for f in (ROOT / f"ascii_{short}.txt", ROOT / "ascii.txt") if f.exists()), None)
+        art = art_file.read_text(encoding="utf-8").rstrip("\n").split("\n") if art_file else []
         (ROOT / f"{theme}.svg").write_text(build_svg(theme, art, stats), encoding="utf-8")
         print("Generado", f"{theme}.svg")
